@@ -1,0 +1,11 @@
+{
+  "name": "contrast-checker-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A dependency-free French-first WCAG contrast ratio learning project",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "engines": { "node": ">=18" }
+}

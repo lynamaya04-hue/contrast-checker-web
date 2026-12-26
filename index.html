@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vérifiez le contraste entre deux couleurs et les seuils WCAG 2.2, gratuitement, dans votre navigateur.">
+  <meta name="theme-color" content="#183831">
+  <title>Clair / Obscur — Vérificateur de contraste WCAG</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="contrast.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Aller au vérificateur</a>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top" aria-label="Clair Obscur, accueil">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
+        <span>clair<span class="brand-slash">/</span>obscur<span class="brand-dot">.</span></span>
+      </a>
+      <nav aria-label="Navigation principale"><a href="#method">Comprendre le contraste</a></nav>
+    </div>
+  </header>
+  <main id="top" class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Boîte à outils web <span aria-hidden="true">/</span> Accessibilité</div>
+      <div class="intro-heading">
+        <div>
+          <h1 id="page-title">Le contraste,<br><em>en clair.</em></h1>
+          <p>Deux couleurs suffisent pour commencer à rendre le web plus lisible. Vérifiez votre palette en quelques secondes.</p>
+        </div>
+        <div class="intro-badge"><span aria-hidden="true">◎</span> WCAG 2.2<br><small> AA · AAA</small></div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" tabindex="-1" aria-label="Vérificateur de contraste">
+      <div class="panel controls-panel">
+        <div class="panel-heading"><p class="step">01 / Composition</p><h2>Choisissez vos couleurs</h2></div>
+        <div class="color-fields">
+          <div class="color-field">
+            <label for="foregroundHex">Couleur du texte</label>
+            <div class="color-entry">
+              <input id="foregroundPicker" class="color-picker" type="color" value="#213d35" aria-label="Sélectionner la couleur du texte">
+              <input id="foregroundHex" class="hex-input" type="text" value="#213d35" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" aria-describedby="color-format foregroundError">
+            </div>
+            <span class="field-error" id="foregroundError" hidden>Entrez une couleur hexadécimale valide.</span>
+          </div>
+          <div class="swap-wrap">
+            <button type="button" class="swap" id="swapButton" aria-label="Inverser le texte et l’arrière-plan" title="Inverser les couleurs"><span aria-hidden="true">⇄</span></button>
+          </div>
+          <div class="color-field">
+            <label for="backgroundHex">Couleur de fond</label>
+            <div class="color-entry">
+              <input id="backgroundPicker" class="color-picker" type="color" value="#f8edda" aria-label="Sélectionner la couleur de fond">
+              <input id="backgroundHex" class="hex-input" type="text" value="#f8edda" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" aria-describedby="color-format backgroundError">
+            </div>
+            <span class="field-error" id="backgroundError" hidden>Entrez une couleur hexadécimale valide.</span>
+          </div>
+        </div>
+        <p id="color-format" class="muted hint">Formats acceptés : <code>#RGB</code> ou <code>#RRGGBB</code>, sans transparence.</p>
+        <p id="invalid-note" class="invalid-note" hidden>Les résultats affichent la dernière paire valide. Corrigez la couleur pour actualiser.</p>
+        <div class="presets" aria-label="Exemples de combinaisons">
+          <p>Essayez un exemple</p>
+          <div class="preset-list">
+            <button class="preset" type="button" data-fg="#000000" data-bg="#ffffff"><span class="swatches" aria-hidden="true"><i style="background:#000000"></i><i style="background:#ffffff"></i></span>Noir &amp; blanc</button>
+            <button class="preset" type="button" data-fg="#213d35" data-bg="#f8edda"><span class="swatches" aria-hidden="true"><i style="background:#213d35"></i><i style="background:#f8edda"></i></span>Forêt &amp; crème</button>
+            <button class="preset" type="button" data-fg="#777777" data-bg="#ffffff"><span class="swatches" aria-hidden="true"><i style="background:#777777"></i><i style="background:#ffffff"></i></span>Gris limite</button>
+            <button class="preset" type="button" data-fg="#b0b0b0" data-bg="#ffffff"><span class="swatches" aria-hidden="true"><i style="background:#b0b0b0"></i><i style="background:#ffffff"></i></span>Faible contraste</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="panel result-panel" aria-labelledby="result-title">
+        <div class="result-top">
+          <div class="panel-heading"><p class="step">02 / Analyse</p><h2 id="result-title">Rapport de contraste</h2></div>
+          <span id="summaryBadge" class="summary-badge success"><span aria-hidden="true">✓</span> Conforme AA</span>
+        </div>
+        <div class="ratio-line"><strong id="ratioValue">—</strong><span>: 1</span></div>
+        <p class="ratio-description">Plus le rapport est élevé, plus les couleurs sont distinctes.</p>
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="meterFill"></div><span class="meter-tick tick-aa" style="left:17.5%"></span><span class="meter-tick" style="left:30%"></span></div>
+        <div class="meter-labels" aria-hidden="true"><span>1:1</span><span>21:1</span></div>
+        <div class="table-scroll">
+          <table class="thresholds">
+            <caption class="sr-only">Résultats de la paire de couleurs selon les seuils WCAG 2.2</caption>
+            <thead><tr><th scope="col">Niveau</th><th scope="col">Texte normal</th><th scope="col">Grand texte</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><span class="level">AA</span> <small>Minimum</small></th><td><span class="status" id="aaNormal">—</span><small>4,5:1</small></td><td><span class="status" id="aaLarge">—</span><small>3:1</small></td></tr>
+              <tr><th scope="row"><span class="level">AAA</span> <small>Renforcé</small></th><td><span class="status" id="aaaNormal">—</span><small>7:1</small></td><td><span class="status" id="aaaLarge">—</span><small>4,5:1</small></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="sr-only" id="announcer" role="status" aria-live="polite" aria-atomic="true"></p>
+      </section>
+    </section>
+
+    <section class="preview-section" aria-labelledby="preview-title">
+      <div class="section-heading"><div><p class="step">03 / Mise en contexte</p><h2 id="preview-title">Aperçu en situation</h2></div><p class="muted">La paire reste la même, la taille change.</p></div>
+      <div class="preview-card" id="previewCard" style="--preview-fg:#213d35;--preview-bg:#f8edda">
+        <div class="preview-pane"><span class="preview-kicker">Texte normal · 16 px</span><p class="preview-text">Le web est un espace pour tout le monde. Une palette lisible aide à transmettre le message, quelles que soient les conditions de lecture.</p></div>
+        <div class="preview-pane"><span class="preview-kicker">Grand texte · 24 px, gras</span><p class="preview-large">Une bonne idée mérite d’être lisible.</p></div>
+      </div>
+      <p class="muted preview-warning">L’aperçu peut être volontairement difficile à lire si la combinaison choisie ne respecte pas les seuils.</p>
+    </section>
+
+    <section class="panel export-panel" aria-labelledby="export-title">
+      <div><p class="step">04 / Utilisation</p><h2 id="export-title">Emportez votre palette</h2><p class="muted">Variables CSS et exemple pour votre prochain projet.</p></div>
+      <div class="export-actions">
+        <button id="copyButton" class="button primary" type="button">Copier le CSS <span aria-hidden="true">↗</span></button>
+        <button id="downloadButton" class="button secondary" type="button">Télécharger .css <span aria-hidden="true">↓</span></button>
+      </div>
+      <label class="sr-only" for="cssOutput">Code CSS de votre palette</label>
+      <textarea id="cssOutput" class="code-output" readonly rows="8" spellcheck="false"></textarea>
+      <p class="export-status" id="exportStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="method" class="method" aria-labelledby="method-title">
+      <p class="step">05 / Pour aller plus loin</p><h2 id="method-title">Pourquoi le contraste compte</h2>
+      <div class="method-grid">
+        <article class="method-card"><h3>Le seuil AA</h3><p>Un texte ordinaire atteint le niveau AA à partir de 4,5:1. Pour le grand texte, le seuil est 3:1.</p></article>
+        <article class="method-card"><h3>Le seuil AAA</h3><p>Pour un contraste renforcé, visez au moins 7:1 pour le texte normal et 4,5:1 pour le grand texte.</p></article>
+        <article class="method-card"><h3>Un test, pas un audit</h3><p>Cette mesure vérifie deux couleurs opaques. L’accessibilité dépend aussi des tailles, des états interactifs, des images et du contexte réel.</p></article>
+      </div>
+      <p class="muted references">Sources : <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG 2.2 — 1.4.3</a> et <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html">1.4.6</a>. Le grand texte correspond en général à 18 pt (24 px), ou à 14 pt (environ 18,67 px) si gras.</p>
+    </section>
+    <noscript><p class="invalid-note">JavaScript doit être activé pour calculer les rapports de contraste.</p></noscript>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span>clair/obscur. <span aria-hidden="true">✳</span> Projet d’apprentissage open source.</span><span>Sans collecte de données par l’application.</span></div></footer>
+</body>
+</html>
