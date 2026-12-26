@@ -2,6 +2,8 @@
 
 Un vérificateur de contraste WCAG 2.2 en français, destiné aux personnes qui commencent à créer des interfaces web accessibles.
 
+**[Essayer la démo en ligne](https://lynamaya04-hue.github.io/contrast-checker-web/)**
+
 ## Démarrer en une minute
 
 1. Téléchargez ou clonez ce dépôt.
@@ -43,7 +45,7 @@ Avec Node.js 18 ou plus récent, lancer `npm test` ou `node --test tests/*.test.
 - `tests/contrast.test.js` : cas de référence, seuils limites et validation des couleurs.
 - `tests/app.test.js` : interactions de l’interface avec un DOM simulé, y compris les entrées invalides et le secours de copie.
 
-Les tests automatisés ne remplacent pas un test dans un navigateur. À vérifier manuellement : navigation avec Tab et Entrée, affichage à 375 px de large, sélecteurs natifs, copie et téléchargement du CSS. Un lecteur d’écran reste à tester.
+Les 12 tests automatisés passent. Le 26 décembre 2026, la démo publiée a également été vérifiée dans Chrome : le préréglage noir et blanc affiche 21,00:1 (tous les seuils réussis), et le préréglage Faible contraste affiche 2,16:1 (tous les seuils échoués). Le CSS et les couleurs se mettent à jour. À vérifier encore : navigation complète au clavier, affichage à 375 px, sélecteurs natifs, copie et téléchargement, et lecteur d’écran.
 
 ## À propos de ce projet
 
